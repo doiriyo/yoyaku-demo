@@ -4,16 +4,16 @@ import React, { useState, useMemo } from 'react';
 const RESERVATIONS = [
   { id: 'R-001', name: '山田 太郎', count: 4, companions: 0, source: '自社', status: '確定', date: '2026-04-14', slot: '10:30', table: 'A', seats: [1,2,3,4], wishes: ['10:30'] },
   { id: 'R-002', name: '佐藤 花子', count: 3, companions: 0, source: 'じゃらん', status: '確定', date: '2026-04-14', slot: '10:30', table: 'B', seats: [1,2,3], wishes: ['10:30'] },
-  { id: 'R-003', name: '田中 健', count: 2, companions: 0, source: '電話', status: '確定', date: '2026-04-14', slot: '11:00', table: 'A', seats: [1,2], wishes: ['11:00'] },
-  { id: 'R-004', name: '鈴木 一郎', count: 6, companions: 0, source: '自社', status: '確定', date: '2026-04-14', slot: '13:00', table: 'B', seats: [1,2,3,4,5,6], wishes: ['13:00'] },
-  { id: 'R-005', name: '高橋 美咲', count: 2, companions: 1, source: '自社', status: '確定', date: '2026-04-14', slot: '13:00', table: 'A', seats: [1,2], wishes: ['13:00'] },
-  { id: 'R-006', name: '伊藤 大輔', count: 4, companions: 0, source: 'じゃらん', status: '確定', date: '2026-04-14', slot: '16:00', table: 'B', seats: [1,2,3,4], wishes: ['16:00'] },
-  { id: 'R-007', name: '中村 さくら', count: 2, companions: 0, source: '自社', status: '仮予約', date: '2026-04-14', slot: '11:00', wishes: ['11:00','13:30'], email: 'nakamura@example.com', phone: '090-1234-5678', note: '初めての参加です。よろしくお願いします。', receivedAt: '4/13 18:42' },
-  { id: 'R-008', name: '小林 拓也', count: 3, companions: 0, source: 'じゃらん', status: '仮予約', date: '2026-04-14', slot: '13:30', wishes: ['13:30','13:00'], email: '—', phone: '—', note: '', receivedAt: '4/14 08:15', externalId: 'JLN-2026-1023' },
-  { id: 'R-009', name: '渡辺 彩', count: 5, companions: 0, source: '自社', status: '仮予約', date: '2026-04-14', slot: '14:30', wishes: ['14:30','15:00','15:30'], email: 'watanabe@example.com', phone: '080-9876-5432', note: '友人の誕生日です', receivedAt: '4/14 09:30', conflict: true },
+  { id: 'R-003', name: '田中 健', count: 2, companions: 0, source: '電話', status: '確定', date: '2026-04-14', slot: '11:30', table: 'A', seats: [1,2], wishes: ['11:30'] },
+  { id: 'R-004', name: '鈴木 一郎', count: 6, companions: 0, source: '自社', status: '確定', date: '2026-04-14', slot: '13:30', table: 'B', seats: [1,2,3,4,5,6], wishes: ['13:30'] },
+  { id: 'R-005', name: '高橋 美咲', count: 2, companions: 1, source: '自社', status: '確定', date: '2026-04-14', slot: '13:30', table: 'A', seats: [1,2], wishes: ['13:30'] },
+  { id: 'R-006', name: '伊藤 大輔', count: 4, companions: 0, source: 'じゃらん', status: '確定', date: '2026-04-14', slot: '16:30', table: 'B', seats: [1,2,3,4], wishes: ['16:30'] },
+  { id: 'R-007', name: '中村 さくら', count: 2, companions: 0, source: '自社', status: '仮予約', date: '2026-04-14', slot: '11:30', wishes: ['11:30','13:30'], email: 'nakamura@example.com', phone: '090-1234-5678', note: '初めての参加です。よろしくお願いします。', receivedAt: '4/13 18:42' },
+  { id: 'R-008', name: '小林 拓也', count: 3, companions: 0, source: 'じゃらん', status: '仮予約', date: '2026-04-14', slot: '13:30', wishes: ['13:30','12:30'], email: '—', phone: '—', note: '', receivedAt: '4/14 08:15', externalId: 'JLN-2026-1023' },
+  { id: 'R-009', name: '渡辺 彩', count: 5, companions: 0, source: '自社', status: '仮予約', date: '2026-04-14', slot: '14:30', wishes: ['14:30','15:30','16:30'], email: 'watanabe@example.com', phone: '080-9876-5432', note: '友人の誕生日です', receivedAt: '4/14 09:30', conflict: true },
 ];
 
-const SLOTS = ['10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30'];
+const SLOTS = ['10:30','11:30','12:30','13:30','14:30','15:30','16:30'];
 const SOURCE_COLORS = {
   '自社':     { bg: '#E1F5EE', border: '#1D9E75', text: '#085041', stripe: 'rgba(29,158,117,0.18)' },
   'じゃらん': { bg: '#FAEEDA', border: '#BA7517', text: '#633806', stripe: 'rgba(186,117,23,0.18)' },
@@ -44,7 +44,7 @@ function CustomerForm({ onSubmit }) {
     else if (wishes.length < 3) setWishes([...wishes, slot]);
   };
 
-  const isFull = (slot) => ['12:00','12:30'].includes(slot);
+  const isFull = (slot) => ['12:30'].includes(slot);
 
   const handleSubmit = () => {
     setSubmitted(true);
@@ -222,7 +222,7 @@ function Legend({ bg, border, dot, color, pattern, label }) {
 
 // ====== タイムライン本体 ======
 function SeatTimeline({ reservations, onTap }) {
-  const cellH = 27, headerH = 40, rows = SLOTS.length;
+  const cellH = 54, headerH = 40, rows = SLOTS.length;
   const totalH = headerH + rows * cellH;
 
   const slotIdx = (slot) => SLOTS.indexOf(slot);
@@ -260,11 +260,11 @@ function SeatTimeline({ reservations, onTap }) {
         {/* グリッド線 */}
         <div style={{ position: 'absolute', left: 0, top: 0, width: '49%', height: '100%',
           backgroundImage: 'linear-gradient(to right, #ddd 0.5px, transparent 0.5px), linear-gradient(to bottom, #ddd 0.5px, transparent 0.5px)',
-          backgroundSize: '25% 27px' }}></div>
+          backgroundSize: '25% 54px' }}></div>
         <div style={{ position: 'absolute', left: '49%', top: 0, width: '2%', height: '100%', background: '#F5F5F5' }}></div>
         <div style={{ position: 'absolute', left: '51%', top: 0, right: 0, height: '100%',
           backgroundImage: 'linear-gradient(to right, #ddd 0.5px, transparent 0.5px), linear-gradient(to bottom, #ddd 0.5px, transparent 0.5px)',
-          backgroundSize: '16.66% 27px' }}></div>
+          backgroundSize: '16.66% 54px' }}></div>
         <div style={{ position: 'absolute', right: 0, top: 0, width: '16.5%', height: '100%', background: 'rgba(0,0,0,0.04)' }}></div>
 
         {/* 確定済み予約ブロック */}
@@ -343,7 +343,7 @@ function SeatTimeline({ reservations, onTap }) {
         )}
 
         {/* 現在時刻線 */}
-        <div style={{ position: 'absolute', left: -4, top: 96, right: -4, height: 0, borderTop: '2px solid #E24B4A', zIndex: 10, animation: 'pulse 2.4s ease-in-out infinite' }}>
+        <div style={{ position: 'absolute', left: -4, top: 95, right: -4, height: 0, borderTop: '2px solid #E24B4A', zIndex: 10, animation: 'pulse 2.4s ease-in-out infinite' }}>
           <span style={{ position: 'absolute', left: -28, top: -8, fontSize: 9, color: 'white', background: '#E24B4A', padding: '1px 5px', borderRadius: 3, fontWeight: 500 }}>12:15</span>
         </div>
       </div>
